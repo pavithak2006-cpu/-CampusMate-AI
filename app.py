@@ -167,8 +167,7 @@ elif page == "Assignment Manager":
 
     for item in data:
         st.write(f"📌 {item[1]} - Deadline: {item[2]}")
-
-
+        
 # Campus Navigator
 elif page == "Campus Navigator":
 
@@ -186,14 +185,16 @@ elif page == "Campus Navigator":
     )
 
     campus_info = {
-        "Library": "Visit the college library.",
-        "Computer Lab": "Visit the computer science laboratory.",
-        "Principal Office": "Visit the administrative office.",
-        "Canteen": "Visit the college canteen.",
-        "Classroom": "Check your department timetable."
+        "Library": "📚 Library\n\nYou can read books, borrow books and study here.",
+        "Computer Lab": "💻 Computer Lab\n\nYou can practice programming and use computers here.",
+        "Principal Office": "🏢 Principal Office\n\nYou can contact the administration for official matters.",
+        "Canteen": "🍽️ Canteen\n\nYou can buy food and refreshments here.",
+        "Classroom": "🏫 Classroom\n\nYou can attend lectures and check your department timetable here."
     }
 
+    st.success("Selected Location: " + location)
     st.info(campus_info[location])
+
 
 
 # Complaint Management
