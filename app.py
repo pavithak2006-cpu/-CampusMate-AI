@@ -50,27 +50,52 @@ page = st.sidebar.radio(
 # Home
 if page == "Home":
 
-    st.title("🎓 Welcome to CampusMate AI")
+    st.markdown("""
+        <div style="
+            background: linear-gradient(120deg, #123456, #2874A6);
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;">
+            <h1>🎓 CampusMate AI</h1>
+            <h3>Your Smart Campus Assistant</h3>
+            <p>Making College Life Smarter and Easier!</p>
+        </div>
+    """, unsafe_allow_html=True)
 
-    st.write(
-        "Your Smart AI Assistant for College Students"
-    )
+    st.write("")
 
-    st.info("How can I help you today?")
+    st.success("👋 Welcome! How can I help you today?")
+
+    st.subheader("📊 Dashboard Overview")
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric("AI Modules", "5")
+    col2.metric("Platform Status", "Active")
+    col3.metric("Student Support", "24/7")
+
+    st.divider()
+
+    st.subheader("🚀 Available Services")
 
     col1, col2 = st.columns(2)
 
-    col1.metric("AI Modules", "5")
-    col2.metric("Platform", "Active")
+    with col1:
+        st.info("💬 **AI Chatbot**\n\nAsk your college-related questions.")
+        st.info("📄 **PDF Assistant**\n\nUpload and read PDF documents.")
+        st.info("📅 **Assignment Manager**\n\nManage your assignment deadlines.")
 
-    st.subheader("Available Services")
+    with col2:
+        st.info("📍 **Campus Navigator**\n\nExplore college locations.")
+        st.info("📋 **Complaint Management**\n\nSubmit your campus complaints.")
 
-    st.write("💬 AI Chatbot")
-    st.write("📄 PDF Assistant")
-    st.write("📅 Assignment Manager")
-    st.write("📍 Campus Navigator")
-    st.write("📋 Complaint Management")
+    st.divider()
 
+    st.markdown(
+        "<center>🎓 CampusMate AI | Smart Campus Assistant</center>",
+        unsafe_allow_html=True
+    )
 
 # AI Chatbot
 elif page == "AI Chatbot":
