@@ -33,7 +33,21 @@ CREATE TABLE IF NOT EXISTS complaints (
 conn.commit()
 
 # Sidebar
-st.sidebar.title("🎓 CampusMate AI")
+st.sidebar.markdown("""
+    <div style="
+        background: linear-gradient(135deg, #123456, #2874A6);
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        color: white;">
+        <h2>🎓 CampusMate AI</h2>
+        <p>Smart Campus Assistant</p>
+    </div>
+""", unsafe_allow_html=True)
+
+st.sidebar.write("")
+
+st.sidebar.markdown("### 📌 Navigation")
 
 page = st.sidebar.radio(
     "Select Module",
@@ -46,6 +60,15 @@ page = st.sidebar.radio(
         "Complaint Management"
     ]
 )
+
+st.sidebar.divider()
+
+st.sidebar.success("🟢 System Active")
+
+st.sidebar.caption("CampusMate AI | Version 1.0")
+
+
+
 
 # Home
 if page == "Home":
