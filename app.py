@@ -2,6 +2,7 @@
 import streamlit as st
 import sqlite3
 from pypdf import PdfReader
+from google import genai
 
 st.set_page_config(
     page_title="CampusMate AI",
