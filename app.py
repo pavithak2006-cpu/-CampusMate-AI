@@ -120,38 +120,46 @@ if page == "Home":
         "<center>🎓 CampusMate AI | Smart Campus Assistant</center>",
         unsafe_allow_html=True
     )
-
+    
 # AI Chatbot
 elif page == "AI Chatbot":
 
-    st.title("💬 AI Student Assistant")
+    st.title("💬 CampusMate AI Chatbot")
+    st.write("Ask me anything about your college!")
 
     question = st.text_input("Ask your question")
 
     if st.button("Send"):
 
-        q = question.lower()
+        if question.strip():
 
-        if "library" in q:
-            answer = "The library is available for student study."
+            try:
+                client = genai.Client(
+                    api_key=st.secrets["GEMINI_API_KEY"]
+                )
 
-        elif "assignment" in q:
-            answer = "You can manage assignments using Assignment Manager."
+                response = client.models.generate_content(
+                    model="gemini-3.8-flash",
+                    contents=(
+                        "You are CampusMate AI, a helpful "
+                        "college student assistant. Answer "
+                        "clearly and simply. Question: "
+                        + question
+                    )
+                )
 
-        elif "department" in q:
-            answer = "Please select your department in the college directory."
+                st.success(response.text)
 
-        elif "hello" in q:
-            answer = "Hello! Welcome to CampusMate AI."
+            except Exception:
+                st.error(
+                    "Unable to get a response. "
+                    "Please check the API configuration."
+                )
 
         else:
-            answer = (
-                "I am CampusMate AI. "
-                "Please ask about college services, "
-                "assignments or library."
-            )
+            st.warning("Please enter a question.")
 
-        st.success(answer)
+
 
 
 # PDF Assistant
