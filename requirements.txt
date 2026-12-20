@@ -1,2 +1,5 @@
 streamlit
 pypdf
+streamlit
+pypdf
+google-genai
